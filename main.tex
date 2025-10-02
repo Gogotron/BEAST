@@ -4,6 +4,7 @@
 \usepackage{tikz}
 \usepackage{graphicx}
 \usetikzlibrary{shapes, positioning, arrows.meta}
+\usetikzlibrary{crypto.symbols}
 
 \addbibresource{main.bib}
 \nocite{*}
@@ -33,6 +34,68 @@ Olivar, Thibaut
 \begin{document}
 
 \frame{\titlepage}
+
+
+\begin{frame}
+  \begin{tikzpicture}[scale=0.75]  
+    
+    \begin{scope}[xshift=9cm]
+      \node<2->[XOR,thick] (x4) at (0,0) {};
+      \draw<2->[edge,style=-to] (0,1) node[above] {$P_{i+1}$} -- (x4);
+      \draw<2-> (-0.5,-2) rectangle node{$E_{K}$} ++(1,1);
+      \draw<2->[edge,style=-to] (x4) -- ++(0,-1);
+      \draw<2->[edge,style=-to] (0,-2) -- ++(0,-1) node[below] {$C_{i+1}$};
+    \end{scope}
+    
+    \begin{scope}[xshift=7cm]
+      \node[XOR,thick] (x3) at (0,0) {};
+      \draw[Redge,to-] (x3) -- ++(-1,0) node[left] {$C_{i-1}$};
+      \draw[edge,style=-to] (0,1) node[above] {$P_{i}$} -- (x3);
+      \draw (-0.5,-2) rectangle node{$E_{K}$} ++(1,1);
+      \draw[edge,style=-to] (x3) -- ++(0,-1);
+      \draw[edge,style=-to] (0,-2) -- ++(0,-1) node[below] {$C_{i}$};
+      \draw<2->[edge,-to] (0,-2.5) -- ++(1,0) -- ++(0,+2.5) -- (x4);
+    \end{scope}
+    
+    \begin{scope}[xshift=5.5cm]
+      \node (dots) at (0,-1.5) {$\cdots$};
+      \draw[edge,style=-to] (dots) -- ++(0,1);
+    \end{scope}
+    
+    \begin{scope}[xshift=4cm]
+      \node[XOR,thick] (x2) at (0,0) {};
+      \draw[edge,-to] (0,1) node[above] {$P_{3}$} -- (x2);
+      \draw (-0.5,-2) rectangle node{$E_{K}$} ++(1,1);
+      \draw[edge,-to] (x2) -- ++(0,-1);
+      \draw[edge,-to] (0,-2) -- ++(0,-1) node[below] {$C_{3}$};
+      \draw[edge,-to] (0,-2.5) -- ++(1.5,0) -- (dots);
+    \end{scope}
+    
+    \begin{scope}[xshift=2cm]
+      \node[XOR,thick] (x1) at (0,0) {};
+      \draw[edge,-to] (0,1) node[above] {$P_{2}$} -- (x1);
+      \draw (-0.5,-2) rectangle node{$E_{K}$} ++(1,1);
+      \draw[edge,-to] (x1) -- ++(0,-1);
+      \draw[edge,-to] (0,-2) -- ++(0,-1) node[below] {$C_{2}$};
+      \draw[edge,-to] (0,-2.5) -- ++(1,0) -- ++(0,+2.5) -- (x2);
+    \end{scope}
+    
+    \begin{scope}
+      \node[XOR,thick] (x0) at (0,0) {};
+      \draw[edge,-to] (0,1) node[above] {$P_{1}$} -- (x0);
+      \draw (-0.5,-2) rectangle node{$E_{K}$} ++(1,1);
+      \draw[edge,-to] (x0) -- ++(0,-1);
+      \draw[edge,-to] (0,-2) -- ++(0,-1) node[below] {$C_{1}$};
+      \draw[edge,-to] (0,-2.5) -- ++(1,0) -- ++(0,+2.5) -- (x1);
+      \draw[Redge,to-] (x0) -- ++(-1,0) node[left] {$IV=C_0$};
+    \end{scope}
+    
+  \end{tikzpicture}
+
+  \uncover<3->{ $C_0\oplus P_1 = C_i\oplus P_{i+1}\Leftrightarrow C_1=C_{i+1}$ }
+  \\ \vspace{0.5em}
+  \uncover<4->{Therefore ``$P_{i+1} = C_0\oplus C_i\oplus x$ and $C_1=C_{i+1}$" $\Leftrightarrow x=P_1$ }.
+\end{frame}
 
 
 \section*{References}
