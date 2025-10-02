@@ -1,0 +1,45 @@
+\documentclass{beamer}
+
+\usepackage[style=authortitle, sorting=none]{biblatex}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usetikzlibrary{shapes, positioning, arrows.meta}
+
+\addbibresource{main.bib}
+\nocite{*}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+
+\title{BEAST}
+\subtitle{Browser Exploit Against SSL/TLS}
+\author[D.I. Iñigo, O. Thibaut]{
+Diaz Iribarnegaray, Iñigo \\
+Olivar, Thibaut
+}
+\date{}
+
+\AtBeginSection[]{
+  \begin{frame}
+  \vfill
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center,shadow=true,rounded=true]{title}
+    \usebeamerfont{title}\insertsectionhead\par
+  \end{beamercolorbox}
+  \vfill
+  \end{frame}
+}
+
+\begin{document}
+
+\frame{\titlepage}
+
+
+\section*{References}
+
+\begin{frame}
+\frametitle{References}
+\printbibliography
+\end{frame}
+
+\end{document}
