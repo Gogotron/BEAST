@@ -1,0 +1,15 @@
+*.log
+*.aux
+*.bcf
+*.nav
+*.out
+*.xml
+*.snm
+*.toc
+*.gz
+*.fls
+*latexmk
+*ERROR
+*.bbl
+*blg
+main.pdf
