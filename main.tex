@@ -41,7 +41,7 @@ Olivar, Thibaut
 
 \section{The BEAST attack}
 
-
+\section{The BEAST cryptographic exploit}
 \begin{frame}
   \begin{tikzpicture}[scale=0.75]  
     
@@ -103,17 +103,14 @@ Olivar, Thibaut
   \uncover<4->{Therefore ``$P_{i+1} = C_0\oplus C_i\oplus x$ and $C_1=C_{i+1}$" $\Leftrightarrow x=P_1$ }.
 \end{frame}
 
-\section{Still used in 2011}
-
-\begin{frame}{Why ?}
+\begin{frame}{Still used in 2011. Why ?}
   \begin{itemize}
     \item Browsers use NSS library, instead of OpenSSL
     \item Server side, disabling TLS 1.0 also means losing users
   \end{itemize}
 \end{frame}
 
-
-\begin{frame}{hypothesis}
+\begin{frame}{Temporary Solutions}
   Until a global upgrade to TLS 1.1, several hypothesis were explored:
   \begin{itemize}
     \item Switch to a cipher stream
@@ -123,11 +120,8 @@ Olivar, Thibaut
   \end{itemize}
 \end{frame}
 
-\section{Mitigating the BEAST}
-
-\begin{frame}{TLS 1.1/1.2}
+\begin{frame}{Mitigating the BEAST: TLS 1.1/1.2}
   TLS 1.1, released in 2006, replaces all implicit IVs with explicit IVs.
-  
   TLS 1.2 allows more algorithms, such as AEAD, making the BEAST attack and
   the IV problem obsolete.
 \end{frame}{}
