@@ -59,6 +59,7 @@ Olivar, Thibaut
         \draw<2-> (-0.5,-2) rectangle node{$E_{K}$} ++(1,1);
         \draw<2->[edge,style=-to] (x4) -- ++(0,-1);
         \draw<2->[edge,style=-to] (0,-2) -- ++(0,-1) node[below] {$C_{i+1}$};
+        \node<3>[circle,inner sep=1.5pt,fill=red] at (0, -0.5) {};
       \end{scope}
       
       \begin{scope}[xshift=7cm]
@@ -103,13 +104,15 @@ Olivar, Thibaut
         \draw[edge,-to] (0,-2.5) -- ++(1,0) -- ++(0,+2.5) -- (x1);
         \draw[Redge,to-] (x0) -- ++(-1,0) node[left] (iv) {$IV$};
         \draw[edge,-to] (iv) -- ++(0,-3) node[below] {$C_0$ };
+        \node<3>[circle,inner sep=1.5pt,fill=red] at (0, -0.5) {};
       \end{scope}
     \end{tikzpicture}
   \end{center}
 
-  \uncover<3->{ $C_0\oplus P_1 = C_i\oplus P_{i+1}\Leftrightarrow C_1=C_{i+1}$ }
-  \\ \vspace{0.5em}
-  \uncover<4->{Therefore ``$P_{i+1} = C_0\oplus C_i\oplus x$ and $C_1=C_{i+1}$" $\Leftrightarrow x=P_1$. }
+  \only<3>{ $C_0\oplus P_1 = C_i\oplus P_{i+1}\Leftrightarrow C_1=C_{i+1}$ }
+  \uncover<4->{ $P_{i+1} = C_i\oplus C_0\oplus P_1\Leftrightarrow C_1=C_{i+1}$\\}
+  \vspace{0.5em}
+  \uncover<5->{Therefore setting $P_{i+1} = C_0\oplus C_i\oplus x$, we have $C_1=C_{i+1}$ $\Leftrightarrow P_1=x$. }
 \end{frame}
 
 \section{BEAST practical exploit idea}
@@ -135,7 +138,7 @@ Olivar, Thibaut
       \node<7->[below=0 of exploit] (request) {\fontsize{4pt}{6pt}\selectfont\texttt{https://bob.com/websocket?PAD}};
       \node<7->[below=0of request.347, inner sep=0] {\tiny\textcolor{red}{\begin{tabular}{c}Chosen\\Boundary\end{tabular}}};
 
-      \node<8-10>[] at (-2,0) {$C_0,\dots,C_i\hphantom{,C_{i+1}}$};
+      \node<8-10>[] at (-2,0) {$C_0,\dots,C_i\phantom{,C_{i+1}}$};
       \path<9-> (oscar.90) -- node[] (sniff) {\small sniffing} (0,0);
       \draw<9->[-Circle] (oscar.90) -- (sniff) -- (0,0);
       \node<9->[right=0of sniff] {\tiny\textcolor{red}{\begin{tabular}{c}Network\\Eavesdropping\end{tabular}}};
