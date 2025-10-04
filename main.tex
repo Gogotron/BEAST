@@ -40,7 +40,16 @@ Olivar, Thibaut
 \end{frame}
 
 \section{The BEAST cryptographic vulnerability}
-\begin{frame}
+\begin{frame}{Adversary Requirements}
+  Blockwise Chosen Boundary Attack (BCBA) threat model, a refinement of CPA.
+  \begin{itemize}
+    \item Network Eavesdropping Privilege
+    \item Chosen-Boundary Privilege
+    \item Blockwise Privilege
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{TLS-CBC vulnerability}
   \begin{tikzpicture}[scale=0.75]  
     
     \begin{scope}[xshift=9cm]
@@ -101,21 +110,11 @@ Olivar, Thibaut
   \uncover<4->{Therefore ``$P_{i+1} = C_0\oplus C_i\oplus x$ and $C_1=C_{i+1}$" $\Leftrightarrow x=P_1$. }
 \end{frame}
 
-\begin{frame}{Adversary Requirements}
-  Blockwise Chosen Boundary Attack (BCBA) threat model, a refinement of CPA.
-  \begin{itemize}
-    \item Network Eavesdropping Privilege
-    \item Chosen-Boundary Privilege
-    \item Blockwise Privilege
-  \end{itemize}
-\end{frame}
-
 \section{BEAST practical exploit idea}
-\begin{frame}
+\begin{frame}{BEAST practical exploit idea}
   \begin{center}
     \begin{tikzpicture}[scale=1]
       \useasboundingbox (-6,1) rectangle (6,-5);
-      \draw[draw=black] (-6,1) rectangle (6,-5);
       \node[circle, draw=blue,thick] (alice) at (-4,0) {\Huge A};
       \node[circle, draw=blue,thick] (bob) at (4,0) {\Huge B};
 
