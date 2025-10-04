@@ -108,25 +108,28 @@ Olivar, Thibaut
     \begin{tikzpicture}[scale=1]
       \useasboundingbox (-6,1) rectangle (6,-5);
       \draw[draw=black] (-6,1) rectangle (6,-5);
-      \node[circle, draw] (alice) at (-4,0) {\Huge A};
-      \node[circle, draw] (bob) at (4,0) {\Huge B};
+      \node[circle, draw=blue,thick] (alice) at (-4,0) {\Huge A};
+      \node[circle, draw=blue,thick] (bob) at (4,0) {\Huge B};
 
-      \draw<2,7->[-] (alice.30) -- node[above] (https) {\tiny TLS} (bob.150);
-      \draw<2,7->[-] (alice.330) -- (bob.210);
-      \node<2->[above right=0of alice] (cookie) {\tiny cookie\texttt{=Y2J...czM}};
+      \draw<2-3,8->[-,draw=blue,thick] (alice.30) -- node[above] (https) {\tiny TLS} (bob.150);
+      \draw<2-3,8->[-,draw=blue,thick] (alice.330) -- (bob.210);
+      \draw<2-3>[-latex] ([xshift=1]alice.10) -- ([xshift=-1]bob.170);
+      \draw<2-3>[latex-] ([xshift=1]alice.350) -- ([xshift=-1]bob.190);
+      \node<2-3>[above left=0of bob] {bob.com};
+      \node<3->[above right=0of alice] (cookie) {\tiny cookie\texttt{=Y2J...czM}};
 
-      \node<3->[circle, draw] (oscar) at (0, -4) {\Huge O};
+      \node<4->[circle, draw=blue,thick] (oscar) at (0, -4) {\Huge O};
 
-      \draw<4>[-latex] (alice) to[out=300, in=150] node[below left, pos=0.95] {\small oscar.com} (oscar);
-      \draw<5-8>[-latex] (oscar) to[out=150, in=300] node[left, pos=0.85] (exploit) {\texttt{exploit.js}} (alice);
+      \draw<5>[-latex] (alice) to[out=300, in=150] node[below left, pos=0.95] {\small oscar.com} (oscar);
+      \draw<6-9>[-latex] (oscar) to[out=150, in=300] node[left, pos=0.85] (exploit) {\texttt{exploit.js}} (alice);
 
-      \node<6->[below=0 of exploit] {\fontsize{4pt}{6pt}\selectfont\texttt{wss://bob.com/websocket?PAD}};
+      \node<7->[below=0 of exploit] {\fontsize{4pt}{6pt}\selectfont\texttt{wss://bob.com/websocket?PAD}};
 
-      \node<7-9>[] at (-2,0) {$C_0,\dots C_i$};
-      \path<8-> (oscar.90) -- node[] (sniff) {\small sniffing} (0,0);
-      \draw<8->[-Circle] (oscar.90) -- (sniff) -- (0,0);
-      \draw<9->[-latex] (oscar) to[out=150, in=300] node[left, pos=0.85] (exploit) {\texttt{exploit.js}} node[, xshift=-20, yshift=-20, pos=0.3] {$P_{i+1}=C_0\oplus C_i\oplus x$} (alice);
-      \node<10->[] at (-2,0) {$C_0,\dots C_i,C_{i+1}$};
+      \node<8-10>[] at (-2,0) {$C_0,\dots C_i\hphantom{,C_{i+1}}$};
+      \path<9-> (oscar.90) -- node[] (sniff) {\small sniffing} (0,0);
+      \draw<9->[-Circle] (oscar.90) -- (sniff) -- (0,0);
+      \draw<10->[-latex] (oscar) to[out=150, in=300] node[left, pos=0.85] (exploit) {\texttt{exploit.js}} node[, xshift=-20, yshift=-20, pos=0.3] {$P_{i+1}=C_0\oplus C_i\oplus x$} (alice);
+      \node<11->[] at (-2,0) {$C_0,\dots C_i,C_{i+1}$};
 
 
     \end{tikzpicture}
