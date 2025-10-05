@@ -3,6 +3,7 @@
 \usepackage[style=authortitle, sorting=none]{biblatex}
 \usepackage{tikz}
 \usepackage{graphicx}
+\usepackage{calc}
 \usetikzlibrary{shapes, positioning, arrows.meta}
 \usetikzlibrary{crypto.symbols}
 
@@ -50,6 +51,7 @@ Olivar, Thibaut
 \end{frame}
 
 \begin{frame}{TLS-CBC vulnerability}
+  \vspace{-2em}
   \begin{center}
     \begin{tikzpicture}[scale=0.75]
       \useasboundingbox (-2,2) rectangle (10,-4);
@@ -109,10 +111,73 @@ Olivar, Thibaut
     \end{tikzpicture}
   \end{center}
 
-  \only<3>{ $C_0\oplus P_1 = C_i\oplus P_{i+1}\Leftrightarrow C_1=C_{i+1}$ }
-  \uncover<4->{ $P_{i+1} = C_i\oplus C_0\oplus P_1\Leftrightarrow C_1=C_{i+1}$\\}
-  \vspace{0.5em}
-  \uncover<5->{Therefore setting $P_{i+1} = C_0\oplus C_i\oplus x$, we have $C_1=C_{i+1}$ $\Leftrightarrow P_1=x$. }
+  \begin{overlayarea}{\textwidth}{5em}
+    \only<3>{ $C_0\oplus P_1 = C_i\oplus P_{i+1}\Leftrightarrow C_1=C_{i+1}$ }
+    \only<4-5>{ $P_{i+1} = C_i\oplus C_0\oplus P_1\Leftrightarrow C_1=C_{i+1}$\\}
+    \only<5>{
+      \vspace{0.5em}
+      Therefore setting $P_{i+1} = C_0\oplus C_i\oplus x$, we have $C_1=C_{i+1}$ $\Leftrightarrow P_1=x$. \\
+      We have an oracle for $P_1$.
+    }
+    \only<6->{
+      Generally, knowing $P_1,\ldots,P_j$ we have an oracle for $P_{j+1}$. \\
+    }
+    \vspace{0.5em}
+    \only<7>{
+      \small
+      $\overset{P_j}{\begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline \texttt{p} & \texttt{a} & \texttt{d} & \texttt{d} & \texttt{i} & \texttt{n} & \texttt{g} & \hphantom{\texttt{a}} \\ \hline
+      \end{tabular}}$
+      $\overset{P_{j+1}}{\begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline \texttt{s} & \texttt{e} & \texttt{c} & \texttt{r} & \texttt{e} & \makebox[\widthof{$s_1$}][c]{\texttt{t}} & \makebox[\widthof{$s_1$}][c]{\texttt{=}} & \makebox[\widthof{$s_1$}][c]{\tiny?} \\ \hline
+      \end{tabular}}$
+    }
+    \only<8>{
+      \small
+      $\overset{P_j}{\begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline \texttt{p} & \texttt{a} & \texttt{d} & \texttt{d} & \texttt{i} & \texttt{n} & \texttt{g} & \hphantom{\texttt{a}} \\ \hline
+      \end{tabular}}$
+      $\overset{P_{j+1}}{\begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline \texttt{s} & \texttt{e} & \texttt{c} & \texttt{r} & \texttt{e} & \makebox[\widthof{$s_1$}][c]{\texttt{t}} & \makebox[\widthof{$s_1$}][c]{\texttt{=}} & $s_1$ \\ \hline
+      \end{tabular}}$
+    }
+    \only<9>{
+      \small
+      $\overset{P_j}{\begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline \texttt{p} & \texttt{a} & \texttt{d} & \texttt{d} & \texttt{i} & \texttt{n} & \hphantom{\texttt{a}} & \texttt{s} \\ \hline
+      \end{tabular}}$
+      $\overset{P_{j+1}}{\begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline \texttt{e} & \texttt{c} & \texttt{r} & \texttt{e} & \texttt{t} & \makebox[\widthof{$s_1$}][c]{\texttt{=}} & $s_1$ & \makebox[\widthof{$s_1$}][c]{\tiny?} \\ \hline
+      \end{tabular}}$
+    }
+    \only<10>{
+      \small
+      $\overset{P_j}{\begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline \texttt{p} & \texttt{a} & \texttt{d} & \texttt{d} & \texttt{i} & \texttt{n} & \hphantom{\texttt{a}} & \texttt{s} \\ \hline
+      \end{tabular}}$
+      $\overset{P_{j+1}}{\begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline \texttt{e} & \texttt{c} & \texttt{r} & \texttt{e} & \texttt{t} & \makebox[\widthof{$s_1$}][c]{\texttt{=}} & $s_1$ & $s_2$ \\ \hline
+      \end{tabular}}$
+    }
+    \only<11>{
+      \small
+      $\overset{P_j}{\begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline \texttt{p} & \texttt{a} & \texttt{d} & \texttt{d} & \texttt{i} & \hphantom{\texttt{a}} & \texttt{s} & \texttt{e} \\ \hline
+      \end{tabular}}$
+      $\overset{P_{j+1}}{\begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline \texttt{c} & \texttt{r} & \texttt{e} & \texttt{t} & \texttt{=} & $s_1$ & $s_2$ & \makebox[\widthof{$s_1$}][c]{\tiny?} \\ \hline
+      \end{tabular}}$
+    }
+    \only<12>{
+      \small
+      $\overset{P_j}{\begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline \texttt{p} & \texttt{a} & \texttt{d} & \texttt{d} & \texttt{i} & \hphantom{\texttt{a}} & \texttt{s} & \texttt{e} \\ \hline
+      \end{tabular}}$
+      $\overset{P_{j+1}}{\begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline \texttt{c} & \texttt{r} & \texttt{e} & \texttt{t} & \texttt{=} & $s_1$ & $s_2$ & $s_3$ \\ \hline
+      \end{tabular}}$
+    }
+  \end{overlayarea}
 \end{frame}
 
 \section{BEAST practical exploit idea}
